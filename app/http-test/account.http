@@ -1,0 +1,12 @@
+POST http://localhost:8080/api/account/create-account
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "12345678",
+  "firstName": "1",
+  "age": 25,
+  "role": "user",
+  "status": "active",
+  "code": "123456"
+}
