@@ -1,12 +1,12 @@
 app:
-  name: init-gin
+  name: GoAPI-1
   port: 8080
   mode: debug   # debug | release
 
 database:
   host: localhost
-  port: 5432
-  user: pea
+  port: 5430
+  user: learngo
   password: 1234
-  name: peapea
+  name: learngo-db
   sslmode: disable

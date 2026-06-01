@@ -1,12 +1,8 @@
-POST http://localhost:8080/api/account/create-account
+POST http://localhost:8080/api/students/create
 Content-Type: application/json
 
 {
-  "email": "john@example.com",
-  "password": "12345678",
-  "firstName": "1",
-  "age": 25,
-  "role": "user",
-  "status": "active",
-  "code": "123456"
+  "studentID": "66022297",
+  "studentName": "Onjira",
+  "studentScore": 89
 }

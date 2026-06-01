@@ -1,12 +1,15 @@
 package main
 
 import (
+	"GoAPI-1/app/config"
+	"GoAPI-1/app/middleware/postgressql"
+	"GoAPI-1/app/repository/studentRepository"
+	"GoAPI-1/app/student"
 	"fmt"
 	"log"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
-	"honnef.co/go/tools/config"
 )
 
 var (
@@ -31,10 +34,16 @@ func main() {
 	r := gin.New()
 	r.Use(postgressql.PostgreSQL(db))
 
+	//Go ORM
 	gormDB, err = postgressql.InitGORM(db)
 
 	if err != nil {
 		log.Fatalf("%v", err)
+	}
+
+	std := r.Group("/api/students")
+	{
+		std.POST("/create", NewStudentAPI().CreateStudent)
 	}
 
 	addr := fmt.Sprintf(":%d", cfg.App.Port)
@@ -45,6 +54,8 @@ func main() {
 	}
 }
 
-func NewAccountAPI() {
-
+func NewStudentAPI() student.Handler {
+	repo := studentRepository.NewRepository(gormDB)
+	ser := student.NewService(repo)
+	return student.NewHandler(ser)
 }
